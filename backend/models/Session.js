@@ -34,6 +34,9 @@ const sessionSchema = new mongoose.Schema(
     },
   },
   { timestamps: true }
+
 );
+// Create a unique index on courseId and date to prevent duplicate sessions for the same course on the same date
+sessionSchema.index({ courseId: 1, date: 1 }, { unique: true });
 
 module.exports = mongoose.model('Session', sessionSchema);
