@@ -29,7 +29,7 @@ const attendanceSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-
+// Create a unique index on studentId and sessionId to prevent duplicate attendance records
 attendanceSchema.index({ studentId: 1, sessionId: 1 }, { unique: true });
 
 module.exports = mongoose.model('Attendance', attendanceSchema);
